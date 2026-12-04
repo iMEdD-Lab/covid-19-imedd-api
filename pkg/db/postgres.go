@@ -9,7 +9,7 @@ import (
 	"github.com/golang-migrate/migrate/v4"
 	"github.com/golang-migrate/migrate/v4/database/postgres"
 	_ "github.com/golang-migrate/migrate/v4/source/file"
-	"github.com/jackc/pgx/v4/pgxpool"
+	"github.com/jackc/pgx/v5/pgxpool"
 	_ "github.com/lib/pq"
 
 	"covid19-greece-api/pkg/env"
@@ -20,7 +20,7 @@ func InitPostgresDb(ctx context.Context) (*pgxpool.Pool, error) {
 		"POSTGRES_DSN",
 		"postgres://admin:password@localhost:5433/covid19?sslmode=disable",
 	)
-	db, err := pgxpool.Connect(ctx, dsn)
+	db, err := pgxpool.New(ctx, dsn)
 	if err != nil {
 		return nil, fmt.Errorf("could not connect to database: %v", err)
 	}
