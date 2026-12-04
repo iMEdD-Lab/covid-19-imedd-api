@@ -16,9 +16,10 @@ jobs:
     - name: Test
       run: make test
 
-    - name: Login to Docker Hub
+    - name: Login to registry.panos.pet
       uses: docker/login-action@v2
       with:
+        registry: registry.panos.pet
         username: ${{ secrets.DOCKER_USERNAME }}
         password: ${{ secrets.DOCKER_PASSWORD }}
 
@@ -31,4 +32,4 @@ jobs:
         context: .
         file: ./Dockerfile
         push: true
-        tags: ${{ secrets.DOCKER_USERNAME }}/covidapi:latest
+        tags: registry.panos.pet/covidapi:latest
