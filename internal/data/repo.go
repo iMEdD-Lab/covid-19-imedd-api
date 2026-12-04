@@ -11,8 +11,8 @@ import (
 	"time"
 
 	"github.com/gosimple/slug"
-	"github.com/jackc/pgx/v4"
-	"github.com/jackc/pgx/v4/pgxpool"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 
 	"covid19-greece-api/pkg/file"
 )
@@ -150,6 +150,7 @@ func (r *PgRepo) GetRegionalUnits(ctx context.Context) ([]RegionalUnit, error) {
 	if err != nil {
 		return nil, fmt.Errorf("could not get regional unit from db: %s", err)
 	}
+	defer rows.Close()
 
 	var res []RegionalUnit
 	for rows.Next() {
@@ -170,6 +171,7 @@ func (r *PgRepo) GetMunicipalities(ctx context.Context) ([]Municipality, error) 
 	if err != nil {
 		return nil, fmt.Errorf("cannot get from municipalities table: %s", err)
 	}
+	defer rows.Close()
 	var res []Municipality
 	for rows.Next() {
 		var m Municipality
@@ -216,6 +218,7 @@ func (r *PgRepo) GetCases(ctx context.Context, filter CasesFilter) ([]Case, erro
 	if err != nil {
 		return nil, fmt.Errorf("could not get cases from db: %s", err)
 	}
+	defer rows.Close()
 
 	var res []Case
 	for rows.Next() {
@@ -254,6 +257,7 @@ func (r *PgRepo) GetFromTimeline(ctx context.Context, filter DatesFilter) ([]Ful
 	if err != nil {
 		return nil, fmt.Errorf("db error getting from greece_timeline: %s", err)
 	}
+	defer rows.Close()
 
 	var fullInfos []FullInfo
 	for rows.Next() {
@@ -336,6 +340,7 @@ func (r *PgRepo) GetDeathsPerMunicipality(ctx context.Context, filter DeathsFilt
 	if err != nil {
 		return nil, fmt.Errorf("cannot query deaths_per_municipality_cum: %s", err)
 	}
+	defer rows.Close()
 
 	var res []YearlyDeaths
 	for rows.Next() {
@@ -396,6 +401,7 @@ func (r *PgRepo) GetDemographicInfo(ctx context.Context, filter DemographicFilte
 	if err != nil {
 		return nil, fmt.Errorf("cannot get demographic info: %s", err)
 	}
+	defer rows.Close()
 	var res []DemographicInfo
 	for rows.Next() {
 		var info DemographicInfo
